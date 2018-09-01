@@ -22,7 +22,7 @@ Les autres méthodes renvoie les valeurs directement.
     ];
     $viessmanApi=new ViessmannAPI($params);
     echo "Température extérieure ".$viessmanApi->getOutsideTemperature()."\n";
-    echo "Température boiler ".$viessmanApi->getBoilerTemperture()."\n";
+    echo "Température boiler ".$viessmanApi->getBoilerTemperature()."\n";
     echo "Pente ".$viessmanApi->getSlope()."\n";
     echo "Parallèle ".$viessmanApi->getShift()."\n";
     echo "Mode chaudière ".$viessmanApi->getActiveMode()."\n";
