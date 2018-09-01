@@ -7,18 +7,18 @@ Le Main.php montre un simple exemple d'appel. Il suffit d'ajouter son user à la
 La méthode getFeatures() permet de récupérer le tableau des features en json.
 Les autres méthodes renvoie les valeurs directement.
 
-`<?php
-require __DIR__ . '/../vendor/autoload.php';
-use Viessman\API\ViessmanAPI;
-$credentials = file("../resources/credentials.properties");
-$params=[
-    "user"=>trim("$credentials[0]","\n"),
-    "pwd"=>"$credentials[1]",
-    "uri"=>"vicare://oauth-callback/everest"
-];
-$viessmanApi=new ViessmanAPI($params);
-echo "Température extérieure ".$viessmanApi->getOutsideTemperature()."\n";
-echo "Température boiler ".$viessmanApi->getBoilerTempertaure()."\n"
-echo "Pente ".$viessmanApi->getSlope()."\n";
-echo "Parallèle ".$viessmanApi->getShift()."\n";`
+    <?php
+    require __DIR__ . '/../vendor/autoload.php';
+    use Viessman\API\ViessmanAPI;
+    $credentials = file("../resources/credentials.properties");
+    $params=[
+        "user"=>trim("$credentials[0]","\n"),
+        "pwd"=>"$credentials[1]",
+        "uri"=>"vicare://oauth-callback/everest"
+    ];
+    $viessmanApi=new ViessmanAPI($params);
+    echo "Température extérieure ".$viessmanApi->getOutsideTemperature()."\n";
+    echo "Température boiler ".$viessmanApi->getBoilerTempertaure()."\n"
+    echo "Pente ".$viessmanApi->getSlope()."\n";
+    echo "Parallèle ".$viessmanApi->getShift()."\n";
 
