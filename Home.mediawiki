@@ -7,7 +7,7 @@ Le Main.php montre un simple exemple d'appel. Il suffit d'ajouter son user à la
 La méthode getFeatures() permet de récupérer le tableau des features en json.
 Les autres méthodes renvoie les valeurs directement.
 
-`<?php`
+`<?php
 require __DIR__ . '/../vendor/autoload.php';
 use Viessman\API\ViessmanAPI;
 $credentials = file("../resources/credentials.properties");
