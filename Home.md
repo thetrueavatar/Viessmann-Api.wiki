@@ -9,7 +9,7 @@ Tout le reste de la partie Oauth se fait de façon transparente à l'instanciati
 La méthode getFeatures() permet de récupérer le tableau des features en json.
 Les autres méthodes renvoie les valeurs directement.
 
-<?php
+    <?php
     /**
      * Created by PhpStorm.
      * User: thetrueavatar
