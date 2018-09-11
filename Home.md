@@ -9,18 +9,25 @@ Tout le reste de la partie Oauth se fait de façon transparente à l'instanciati
 La méthode getFeatures() permet de récupérer le tableau des features en json.
 Les autres méthodes renvoie les valeurs directement.
 
-    <?php
- 
-
+<?php
+    /**
+     * Created by PhpStorm.
+     * User: thetrueavatar
+     * Date: 30/08/18
+     * Time: 15:46
+     */
+    
     require __DIR__ . '/../vendor/autoload.php';
+    require __DIR__ . '/bootstrap.php';
     use Viessmann\API\ViessmannAPI;
     $credentials = file("../resources/credentials.properties");
     $params=[
         "user"=>trim("$credentials[0]","\n"),
-        "pwd"=>"$credentials[1]",
+        "pwd"=>trim("$credentials[1]","\n"),
         "uri"=>"vicare://oauth-callback/everest"
     ];
     $viessmanApi=new ViessmannAPI($params);
+    echo $viessmanApi->getFeatures();
     echo "Température extérieure ".$viessmanApi->getOutsideTemperature()."\n";
     echo "Température boiler ".$viessmanApi->getBoilerTemperature()."\n";
     echo "Pente ".$viessmanApi->getSlope()."\n";
@@ -35,4 +42,4 @@ Les autres méthodes renvoie les valeurs directement.
     echo "Température réduit ".$viessmanApi->getReducedProgramTemperature()."\n";
     echo "Température supply ".$viessmanApi->getSupplyProgramTemperature()."\n";
     echo "Est en veille ? ".$viessmanApi->isInStandbyMode()."\n";
-
+    echo "Appelle resources ".$viessmanApi->getRawData(ViessmannAPI::HEATING_PROGRAM_ACTIVE);
