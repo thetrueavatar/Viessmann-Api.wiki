@@ -8,10 +8,14 @@ Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-ph
 
 Le fichier php example/Main.php montre un simple exemple d'appel.
  
-Il suffit d'ajouter son user à la 1ère ligne de credentials.properties et son password à la 2ème ligne.
+Il suffit d'ajouter son user à la 1ère ligne de resources/credentials.properties et son password à la 2ème ligne.
+
 Tout le reste de la partie Oauth se fait de façon transparente à l'instanciation de l'api.
+
 La méthode getFeatures() permet de récupérer le tableau des features en json.
+
 La méthode getRawData renvoye le json/siren directement. Il suffit de lui passer le nom de la feature. J'ai ajouté des constantes pour les features courrantes(voir après code)
+
 Les autres méthodes renvoie les valeurs directement.
 
     <?php
