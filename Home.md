@@ -45,7 +45,7 @@ Les autres méthodes renvoie les valeurs directement.
     echo "Est en veille ? ".$viessmanApi->isInStandbyMode()."\n";
     echo "Appelle resources ".$viessmanApi->getRawData(ViessmannAPI::HEATING_PROGRAM_ACTIVE);
 
-Liste des constantes passable à getRawData:
+Liste des constantes passables à getRawData:
 
     const BOILER_TEMP="heating.boiler.sensors.temperature.main";
     const HEATING_BURNER="heating.burner";
