@@ -3,8 +3,11 @@ Le code a été développé en php 7.
 Les dépendances sont gérées via composer.
 Le client Oauth est implémenté à l'aide la librairie PHPoAuthLib https://github.com/Lusitanian/PHPoAuthLib
 Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-php
-Désormais, l'API est livré sous la forme d'un seul fichier .phar(php archive) qu'on peut inclure directement dans un fichier php.
-Le fichier php example/Main.php montre un simple exemple d'appel. 
+
+**Désormais, l'API est livrée sous la forme d'un seul fichier **.phar**(php archive) qu'on peut inclure directement dans un fichier php.**
+
+Le fichier php example/Main.php montre un simple exemple d'appel.
+ 
 Il suffit d'ajouter son user à la 1ère ligne de credentials.properties et son password à la 2ème ligne.
 Tout le reste de la partie Oauth se fait de façon transparente à l'instanciation de l'api.
 La méthode getFeatures() permet de récupérer le tableau des features en json.
