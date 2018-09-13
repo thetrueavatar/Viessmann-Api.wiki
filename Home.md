@@ -62,7 +62,8 @@ J'ai déjà implémenté quelques méthodes pour simplifier les appels:
 * isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
 * setDhwTemperature : défini une nouvelle température pour l'ECS.
 
-Voici des exemples d'appels:
+Voici des exemples d'appels. J'ai mis le user/pwd dans un fichier resources/credentials.properties:
+
     <?php
     include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
     
