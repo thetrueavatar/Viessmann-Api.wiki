@@ -25,7 +25,7 @@ Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-ph
 Vous aurez alors un nouveau phar dans le répertoire bin du projet.
 ## Exécution
 Le fichier php example/Main.php montre un simple exemple d'appel.
- 
+Le point crucial dans l'utilisation de l'api est la ligne _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . Ca permet d'importer toute l'api. Il est obligatoire de mettre /index.php à la fin car ça inclus l'autoloading.
 Il suffit d'ajouter son user à la 1ère ligne de resources/credentials.properties et son password à la 2ème ligne.
 
 Tout le reste de la partie Oauth se fait de façon transparente à l'instanciation de l'api.
