@@ -42,29 +42,27 @@ La méthode setRawJsonData permet de changer la valeur d'une feature. Il faut lu
 J'ai ajouté des constantes pour les features courrantes(voir code en fin de page).
 Les méthodes getRawJsonData et setRawJsonData sont génériques.
 J'ai déjà implémenté quelques méthodes pour simplifier les appels:
-* getInstallationId
-* getGatewayId
-* getFeatures
-* getOtherFeatures
-* getOutsideTemperature
-* getBoilerTemperature
-* getSlope
-* getShift
-* getActiveMode
-* getActiveProgram
-* isHeatingBurnerActive
-* isDhwModeActive
-* getComfortProgramTemperature
-* getEchoProgramTemperature
-* getExternalProgramTemperature
-* getNormalProgramTemperature
-* getReducedProgramTemperature
-* isInStandbyMode
-* getSupplyProgramTemperature
-* setDhwTemperature : défini la température de l'ECS.
+* getInstallationId: renvoie le numéro de l'installation
+* getGatewayId: renvoie le numéro du gateway
+* getFeatures: renvoie toutes les features en format json
+* getOutsideTemperature: renvoie la température extérieure
+* getBoilerTemperature: renvoie la température de la chaudière
+* getSlope: renvoie la pente de la chaudière
+* getShift: renvoie le parallèle de la chaudière
+* getActiveMode: renvoie le mode actif(DHW, Chauffage,Chauffage+DHW,...)
+* getActiveProgram: renvoie le program actif(normal, réduit,...)
+* isHeatingBurnerActive: renvoie si le brûleur est actif
+* isDhwModeActive: renvoie true/false si le mode eau chaude sanitaire est actif/inactif
+* getComfortProgramTemperature: renvoie la température configurée de confort
+* getEchoProgramTemperature: renvoie la température configurée du mode écho
+* getExternalProgramTemperature: renvoie la température configurée du programme extérieur 
+* getNormalProgramTemperature: renvoie la température configurée du programme normal
+* getReducedProgramTemperature: renvoie la température configurée du programme réduit
+* getSupplyProgramTemperature: renvoie la température configurée du programme "Supply'
+* isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
+* setDhwTemperature : défini une nouvelle température pour l'ECS.
 
-Les autres méthodes renvoie les valeurs directement.
-
+Voici des exemples d'appels:
     <?php
     include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
     
