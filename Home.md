@@ -62,14 +62,14 @@ J'ai déjà implémenté quelques méthodes pour simplifier les appels:
 * isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
 * setDhwTemperature : défini une nouvelle température pour l'ECS.
 
-Voici des exemples d'appels. J'ai mis le user/pwd dans un fichier resources/credentials.properties:
+Voici des exemples d'appels. J'ai mis le user/pwd dans un fichier credentials.properties qui est dans le même répertoire que le Main.php et le phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
 
     <?php
-    include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
+    include 'phar://Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
     
     use Viessmann\API\ViessmannAPI;
     
-    $credentials = file("../resources/credentials.properties");
+    $credentials = file("credentials.properties");
     $params = [
         "user" => trim("$credentials[0]", "\n"),
         "pwd" => trim("$credentials[1]", "\n"),
@@ -92,8 +92,8 @@ Voici des exemples d'appels. J'ai mis le user/pwd dans un fichier resources/cred
     echo "Température supply " . $viessmanApi->getSupplyProgramTemperature() . "\n";
     echo "Est en veille ? " . $viessmanApi->isInStandbyMode() . "\n";
     echo "Appelle resources " . $viessmanApi->getRawJsonData(ViessmannAPI::HEATING_PROGRAM_ACTIVE). "\n";
-    echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
-    echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
+    #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
+    #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
 
 Liste des constantes passables à getRawData:
