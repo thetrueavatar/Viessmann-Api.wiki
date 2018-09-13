@@ -14,13 +14,13 @@ Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-ph
 ## Pour compiler le code en phar:
 1. Se mettre dans le répertoire racine
 1. Lancer la commande `php -d phar.readonly=0 phar-builder.phar`. Ceci lancera l'outil de compilation qui posera plusieurs questions:
-* Where is your application <option=bold>composer.json</option=bold> . Appuyez sur enter pour la valeur par défaut
-* Do you want to include dev? (yes/no) [no]:. Appuyez sur enter pour la valeur par défaut
-*  Where is your application start file? $yourDir/Viessmann-API/index.php. Appuyez sur enter pour la valeur par défaut.
-* Do you want to compress the Phar? [No]:. A vous de choisir, ça n'a pas d'importance
-* What is the name of the phar? [app.phar]: . Je met en général Viessmann-Api-{version}.phar. Vous devez juste faire attention que ça soit cohérent avec votre include. Exemple `include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
-* Where do you want to save your phar application? Perso je mets ça dans Viessmann-API/bin
-*  Do you want to skip the shebang? (yes/no) [no]: Appuyez sur Enter.
+* _Where is your application <option=bold>composer.json</option=bold> ._ Appuyez sur enter pour la valeur par défaut
+* _Do you want to include dev? (yes/no) [no]:._ Appuyez sur enter pour la valeur par défaut
+*  _Where is your application start file? $yourDir/Viessmann-API/index.php._ Appuyez sur enter pour la valeur par défaut.
+* _Do you want to compress the Phar? [No]:._ A vous de choisir, ça n'a pas d'importance
+* _What is the name of the phar? [app.phar]: ._ Je met en général Viessmann-Api-{version}.phar. Vous devez juste faire attention que ça soit cohérent avec votre include. Exemple `include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
+* _Where do you want to save your phar application? _Perso je mets ça dans Viessmann-API/bin
+*  _Do you want to skip the shebang? (yes/no) [no]:_ Appuyez sur Enter.
 
 Vous aurez alors un nouveau phar dans le répertoire bin du projet.
 ## Exécution
