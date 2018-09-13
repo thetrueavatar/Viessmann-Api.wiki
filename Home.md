@@ -26,42 +26,76 @@ Vous aurez alors un nouveau phar dans le répertoire bin du projet.
 ## Exécution
 Le fichier php example/Main.php montre un simple exemple d'appel.
 Le point crucial dans l'utilisation de l'api est la ligne _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . Ca permet d'importer toute l'api. Il est obligatoire de mettre /index.php à la fin car ça inclus l'autoloading.
-Il suffit d'ajouter son user à la 1ère ligne de resources/credentials.properties et son password à la 2ème ligne.
 
+Pour utiliser l'api, il suffit d'instancier ViessmannAPI avec un tableau de paramètres contenant:
+* user: le username viessmann
+* pwd: le password viessmann
+* uri: l'uri de retour après Oauth. En pratique nous ne l'utilisons pas. J'envisage d'enlever ce paramètre.
 Tout le reste de la partie Oauth se fait de façon transparente à l'instanciation de l'api.
+Il suffit d'appeler les méthodes sur l'api. Les getter renvoie les valeurs, les setter les écrivents.
 
-La méthode getFeatures() permet de récupérer le tableau des features en json.
 
-La méthode getRawData renvoye le json/siren directement. Il suffit de lui passer le nom de la feature. J'ai ajouté des constantes pour les features courrantes(voir après code)
+La méthode getFeatures() permet de récupérer le tableau de toutes les features en json.
+
+La méthode getRawJsonData renvoie le json/siren directement de la feature passée en paramètre.
+La méthode setRawJsonData permet de changer la valeur d'une feature. Il faut lui passer la feature, l'action possible sur cette feature, et un json contenant la donnée à écrire.
+J'ai ajouté des constantes pour les features courrantes(voir code en fin de page).
+Les méthodes getRawJsonData et setRawJsonData sont génériques.
+J'ai déjà implémenté quelques méthodes pour simplifier les appels:
+* getInstallationId
+* getGatewayId
+* getFeatures
+* getOtherFeatures
+* getOutsideTemperature
+* getBoilerTemperature
+* getSlope
+* getShift
+* getActiveMode
+* getActiveProgram
+* isHeatingBurnerActive
+* isDhwModeActive
+* getComfortProgramTemperature
+* getEchoProgramTemperature
+* getExternalProgramTemperature
+* getNormalProgramTemperature
+* getReducedProgramTemperature
+* isInStandbyMode
+* getSupplyProgramTemperature
+* setDhwTemperature : défini la température de l'ECS.
 
 Les autres méthodes renvoie les valeurs directement.
 
     <?php
-    include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php';
+    include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
+    
     use Viessmann\API\ViessmannAPI;
+    
     $credentials = file("../resources/credentials.properties");
-    $params=[
-    "user"=>trim("$credentials[0]","\n"),
-    "pwd"=>trim("$credentials[1]","\n"),
-    "uri"=>"vicare://oauth-callback/everest"
+    $params = [
+        "user" => trim("$credentials[0]", "\n"),
+        "pwd" => trim("$credentials[1]", "\n"),
+        "uri" => "vicare://oauth-callback/everest"
     ];
-    $viessmanApi=new ViessmannAPI($params);
+    $viessmanApi = new ViessmannAPI($params);
     echo $viessmanApi->getFeatures();
-    echo "Température extérieure ".$viessmanApi->getOutsideTemperature()."\n";
-    echo "Température boiler ".$viessmanApi->getBoilerTemperature()."\n";
-    echo "Pente ".$viessmanApi->getSlope()."\n";
-    echo "Parallèle ".$viessmanApi->getShift()."\n";
-    echo "Mode chaudière ".$viessmanApi->getActiveMode()."\n";
-    echo "Programme actif ".$viessmanApi->getActiveProgram()."\n";
-    echo "Is Heating Burner active ? ".$viessmanApi->isHeatingBurnerActive()."\n";//in php false bool is converted into empty string
-    echo "Is Dhw mode active ? ".$viessmanApi->isDhwModeActive()."\n";
-    echo "Température de confort ".$viessmanApi->getComfortProgramTemperature()."\n";
-    echo "Température écho ".$viessmanApi->getEchoProgramTemperature()."\n";
-    echo "Température externe ".$viessmanApi->getExternalProgramTemperature()."\n";
-    echo "Température réduit ".$viessmanApi->getReducedProgramTemperature()."\n";
-    echo "Température supply ".$viessmanApi->getSupplyProgramTemperature()."\n";
-    echo "Est en veille ? ".$viessmanApi->isInStandbyMode()."\n";
-    echo "Appelle resources ".$viessmanApi->getRawData(ViessmannAPI::HEATING_PROGRAM_ACTIVE);
+    echo "Température extérieure " . $viessmanApi->getOutsideTemperature() . "\n";
+    echo "Température boiler " . $viessmanApi->getBoilerTemperature() . "\n";
+    echo "Pente " . $viessmanApi->getSlope() . "\n";
+    echo "Parallèle " . $viessmanApi->getShift() . "\n";
+    echo "Mode chaudière " . $viessmanApi->getActiveMode() . "\n";
+    echo "Programme actif " . $viessmanApi->getActiveProgram() . "\n";
+    echo "Is Heating Burner active ? " . $viessmanApi->isHeatingBurnerActive() . "\n";//in php false bool is converted into empty string
+    echo "Is Dhw mode active ? " . $viessmanApi->isDhwModeActive() . "\n";
+    echo "Température de confort " . $viessmanApi->getComfortProgramTemperature() . "\n";
+    echo "Température écho " . $viessmanApi->getEchoProgramTemperature() . "\n";
+    echo "Température externe " . $viessmanApi->getExternalProgramTemperature() . "\n";
+    echo "Température réduit " . $viessmanApi->getReducedProgramTemperature() . "\n";
+    echo "Température supply " . $viessmanApi->getSupplyProgramTemperature() . "\n";
+    echo "Est en veille ? " . $viessmanApi->isInStandbyMode() . "\n";
+    echo "Appelle resources " . $viessmanApi->getRawJsonData(ViessmannAPI::HEATING_PROGRAM_ACTIVE). "\n";
+    echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
+    echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
+
 
 Liste des constantes passables à getRawData:
 
