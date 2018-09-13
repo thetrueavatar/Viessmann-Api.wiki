@@ -1,10 +1,16 @@
 # Viessman-Api
+## Généralités
 Le code a été développé en php 7. Le git suit le principe de GitFlow:
 - La branche master contiendra les livraison(0.1,0.2,0.3,...)
 - La branche develop contiendra les développement(feature) en cours finalisés et la version sera suffixée par SNAPSHOT
 - Les branches feature/xxx contiendront les feature en cours de développement. Il se peut que je ne les commit pas toutes et les mettent directement dans develop.
+Les dépendances sont gérées via composer.
+Le client Oauth est implémenté à l'aide la librairie PHPoAuthLib https://github.com/Lusitanian/PHPoAuthLib
+Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-php
 
-Pour compiler le code en phar:
+**Désormais, l'API est livrée sous la forme d'un seul fichier **.phar**(php archive) qu'on peut inclure directement dans un fichier php.**
+
+## Pour compiler le code en phar:
 1. Se mettre dans le répertoire racine
 1. Lancer la commande `php -d phar.readonly=0 phar-builder.phar`. Ceci lancera l'outil de compilation qui posera plusieurs questions:
 * Where is your application <option=bold>composer.json</option=bold> . Appuyez sur enter pour la valeur par défaut
@@ -16,14 +22,7 @@ Pour compiler le code en phar:
 *  Do you want to skip the shebang? (yes/no) [no]: Appuyez sur Enter.
 
 Vous aurez alors un nouveau phar dans le répertoire bin du projet.
-
-
-Les dépendances sont gérées via composer.
-Le client Oauth est implémenté à l'aide la librairie PHPoAuthLib https://github.com/Lusitanian/PHPoAuthLib
-Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-php
-
-**Désormais, l'API est livrée sous la forme d'un seul fichier **.phar**(php archive) qu'on peut inclure directement dans un fichier php.**
-
+## Exécution
 Le fichier php example/Main.php montre un simple exemple d'appel.
  
 Il suffit d'ajouter son user à la 1ère ligne de resources/credentials.properties et son password à la 2ème ligne.
