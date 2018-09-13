@@ -7,7 +7,7 @@ Le code a été développé en php 7. Le git suit le principe de GitFlow:
 Pour compiler le code en phar:
 1. Se mettre dans le répertoire racine
 1. Lancer la commande `php -d phar.readonly=0 phar-builder.phar`. Ceci lancera l'outil de compilation qui posera plusieurs question:
-1.1.     Where is your application <option=bold>composer.json</option=bold> . Appuyez sur enter pour la valeur par défaut
+1.1     Where is your application <option=bold>composer.json</option=bold> . Appuyez sur enter pour la valeur par défaut
 1.1. Do you want to include dev? (yes/no) [no]:. Appuyez sur enter pour la valeur par défaut
 1.1.  Where is your application start file? $yourDir/Viessmann-API/index.php. Appuyez sur enter pour la valeur par défaut.
 1.1. Do you want to compress the Phar? [No]:. A vous de choisir, ça n'a pas d'importance
