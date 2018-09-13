@@ -4,6 +4,7 @@ Le code a été développé en php 7. Le git suit le principe de GitFlow:
 - La branche master contiendra les livraison(0.1,0.2,0.3,...)
 - La branche develop contiendra les développement(feature) en cours finalisés et la version sera suffixée par SNAPSHOT
 - Les branches feature/xxx contiendront les feature en cours de développement. Il se peut que je ne les commit pas toutes et les mettent directement dans develop.
+
 Les dépendances sont gérées via composer.
 Le client Oauth est implémenté à l'aide la librairie PHPoAuthLib https://github.com/Lusitanian/PHPoAuthLib
 Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-php
