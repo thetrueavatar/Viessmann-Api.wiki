@@ -63,6 +63,7 @@ J'ai déjà implémenté quelques méthodes pour simplifier les appels:
 * setDhwTemperature : défini une nouvelle température pour l'ECS.
 
 Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
+
     <?php
     include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
     use Viessmann\API\ViessmannAPI;
@@ -77,7 +78,7 @@ Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va 
 Pour changer de version, il suffit de changer la version du phar dans l'include.
 Voici un Main.php montrant une liste de méthodes:
 
-<?php
+    <?php
     include __DIR__.'/bootstrap.php';
     echo $viessmannApi->getFeatures();
     echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
