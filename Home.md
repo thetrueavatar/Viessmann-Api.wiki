@@ -62,39 +62,41 @@ J'ai déjà implémenté quelques méthodes pour simplifier les appels:
 * isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
 * setDhwTemperature : défini une nouvelle température pour l'ECS.
 
-Voici des exemples d'appels. J'ai mis le user/pwd dans un fichier credentials.properties qui est dans le même répertoire que le Main.php et le phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
-
+Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
     <?php
-    include 'phar://Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
-    
+    include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
     use Viessmann\API\ViessmannAPI;
-    
-    $credentials = file("credentials.properties");
+    $credentials = file(__DIR__."/credentials.properties");
     $params = [
         "user" => trim("$credentials[0]", "\n"),
         "pwd" => trim("$credentials[1]", "\n"),
         "uri" => "vicare://oauth-callback/everest"
     ];
-    $viessmanApi = new ViessmannAPI($params);
-    echo $viessmanApi->getFeatures();
-    echo "Température extérieure " . $viessmanApi->getOutsideTemperature() . "\n";
-    echo "Température boiler " . $viessmanApi->getBoilerTemperature() . "\n";
-    echo "Pente " . $viessmanApi->getSlope() . "\n";
-    echo "Parallèle " . $viessmanApi->getShift() . "\n";
-    echo "Mode chaudière " . $viessmanApi->getActiveMode() . "\n";
-    echo "Programme actif " . $viessmanApi->getActiveProgram() . "\n";
-    echo "Is Heating Burner active ? " . $viessmanApi->isHeatingBurnerActive() . "\n";//in php false bool is converted into empty string
-    echo "Is Dhw mode active ? " . $viessmanApi->isDhwModeActive() . "\n";
-    echo "Température de confort " . $viessmanApi->getComfortProgramTemperature() . "\n";
-    echo "Température écho " . $viessmanApi->getEchoProgramTemperature() . "\n";
-    echo "Température externe " . $viessmanApi->getExternalProgramTemperature() . "\n";
-    echo "Température réduit " . $viessmanApi->getReducedProgramTemperature() . "\n";
-    echo "Température supply " . $viessmanApi->getSupplyProgramTemperature() . "\n";
-    echo "Est en veille ? " . $viessmanApi->isInStandbyMode() . "\n";
-    echo "Appelle resources " . $viessmanApi->getRawJsonData(ViessmannAPI::HEATING_PROGRAM_ACTIVE). "\n";
+    $viessmannApi = new ViessmannAPI($params);
+
+Pour changer de version, il suffit de changer la version du phar dans l'include.
+Voici un Main.php montrant une liste de méthodes:
+
+<?php
+    include __DIR__.'/bootstrap.php';
+    echo $viessmannApi->getFeatures();
+    echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
+    echo "Température boiler " . $viessmannApi->getBoilerTemperature() . "\n";
+    echo "Pente " . $viessmannApi->getSlope() . "\n";
+    echo "Parallèle " . $viessmannApi->getShift() . "\n";
+    echo "Mode chaudière " . $viessmannApi->getActiveMode() . "\n";
+    echo "Programme actif " . $viessmannApi->getActiveProgram() . "\n";
+    echo "Is Heating Burner active ? " . $viessmannApi->isHeatingBurnerActive() . "\n";//in php false bool is converted into empty string
+    echo "Is Dhw mode active ? " . $viessmannApi->isDhwModeActive() . "\n";
+    echo "Température de confort " . $viessmannApi->getComfortProgramTemperature() . "\n";
+    echo "Température écho " . $viessmannApi->getEchoProgramTemperature() . "\n";
+    echo "Température externe " . $viessmannApi->getExternalProgramTemperature() . "\n";
+    echo "Température réduit " . $viessmannApi->getReducedProgramTemperature() . "\n";
+    echo "Température supply " . $viessmannApi->getSupplyProgramTemperature() . "\n";
+    echo "Est en veille ? " . $viessmannApi->isInStandbyMode() . "\n";
+    echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannAPI::HEATING_PROGRAM_ACTIVE). "\n";
     #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
     #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
-
 
 Liste des constantes passables à getRawData:
 
