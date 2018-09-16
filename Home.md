@@ -12,16 +12,21 @@ Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-ph
 **Désormais, l'API est livrée sous la forme d'un seul fichier **.phar**(php archive) qu'on peut inclure directement dans un fichier php.**
 
 ## Pour compiler le code en phar:
-1. Se mettre dans le répertoire racine
-1. Lancer la commande `php -d phar.readonly=0 phar-builder.phar`. Ceci lancera l'outil de compilation qui posera plusieurs questions:
-* _Where is your application <option=bold>composer.json</option=bold> ._ Appuyez sur enter pour la valeur par défaut
-* _Do you want to include dev? (yes/no) [no]:._ Appuyez sur enter pour la valeur par défaut
-*  _Where is your application start file? $yourDir/Viessmann-API/index.php._ Appuyez sur enter pour la valeur par défaut.
-* _Do you want to compress the Phar? [No]:._ A vous de choisir, ça n'a pas d'importance
-* _What is the name of the phar? [app.phar]: ._ Je met en général Viessmann-Api-{version}.phar. Vous devez juste faire attention que ça soit cohérent avec votre include. Exemple `include 'phar://../bin/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
-* _Where do you want to save your phar application? _Perso je mets ça dans Viessmann-API/bin
-*  _Do you want to skip the shebang? (yes/no) [no]:_ Appuyez sur Enter.
-
+Un script shell existe dans script/createPhar.sh
+il lance la commande 
+`php -d phar.readonly=0 phar-builder.phar package composer.json` dans le répertoire racine.
+Les paramètres du phar-builder.phar sont défini dans le composer.json:
+    "extra": {
+        "phar-builder": {
+            "compression": "GZip",
+            "name": "Viessmann-Api-0.2.phar",
+            "output-dir": "./example",
+            "entry-point": "./index.php",
+            "include": "php",
+            "include-dev": false,
+            "skip-shebang":false
+        }
+    }
 Vous aurez alors un nouveau phar dans le répertoire bin du projet.
 ## Exécution
 Le fichier php example/Main.php montre un simple exemple d'appel.
