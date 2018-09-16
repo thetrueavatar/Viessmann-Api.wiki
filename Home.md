@@ -16,6 +16,7 @@ Un script shell existe dans script/createPhar.sh
 il lance la commande 
 `php -d phar.readonly=0 phar-builder.phar package composer.json` dans le répertoire racine.
 Les paramètres du phar-builder.phar sont défini dans le composer.json:
+
     "extra": {
         "phar-builder": {
             "compression": "GZip",
