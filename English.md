@@ -28,17 +28,29 @@ phar-builder.phar parameters are configure in the composer.json:
             "skip-shebang":false
         }
     }
-Vous aurez alors un nouveau phar dans le répertoire bin du projet.
-## Exécution
-Le fichier php example/Main.php montre un simple exemple d'appel.
-Le point crucial dans l'utilisation de l'api est la ligne _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . Ca permet d'importer toute l'api. Il est obligatoire de mettre /index.php à la fin car ça inclus l'autoloading.
+Once the script is launched, it will create a new version of the phar in the example directory.
+## Run
+example/Main.php is a single file that show most of the available function:
 
-Pour utiliser l'api, il suffit d'instancier ViessmannAPI avec un tableau de paramètres contenant:
-* user: le username viessmann
-* pwd: le password viessmann
-* uri: l'uri de retour après Oauth. En pratique nous ne l'utilisons pas. J'envisage d'enlever ce paramètre.
-Tout le reste de la partie Oauth se fait de façon transparente à l'instanciation de l'api.
-Il suffit d'appeler les méthodes sur l'api. Les getter renvoie les valeurs, les setter les écrivents.
+The main point on how to use the api si to include the phar through
+_include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . This include the whole api and auto-load every class.
+
+To use the api, you only have to instanciate the ViessmannApi class with an array of parameter
+* user: username viessmann
+* pwd: password viessmann
+* uri: callback url after Oauth2. Not sure it's usefull and might be removed in the furter release.
+
+All together 
+
+    <?php
+    include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
+    use Viessmann\API\ViessmannAPI;
+    $params = [
+        "user" => "username",
+        "pwd" => "password",
+        "uri" => "vicare://oauth-callback/everest"
+    ];
+    $viessmannApi = new ViessmannAPI($params);
 
 
 La méthode getFeatures() permet de récupérer le tableau de toutes les features en json.
