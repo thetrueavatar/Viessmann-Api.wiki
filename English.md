@@ -84,7 +84,7 @@ I have implemented some simplified method to ease use:
 * isInStandbyMode:  return  true if in standbymode
 * setDhwTemperature : define new temperature for ECS
 
-Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
+Here are some example. I have done a common file(bootstraph.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.3-SNAPSHOT.phar) and instanciate api:
 
     <?php
     include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
@@ -97,8 +97,9 @@ Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va 
     ];
     $viessmannApi = new ViessmannAPI($params);
 
-Pour changer de version, il suffit de changer la version du phar dans l'include.
-Voici un Main.php montrant une liste de méthodes:
+Basically you have to copy the phar, credentials.properties(filled in with your credentials), bootstrap.php and include the boostrap.php file in your php file.
+
+You cand find a file example/Main.php showing most of the function:
 
     <?php
     include __DIR__.'/bootstrap.php';
@@ -121,8 +122,7 @@ Voici un Main.php montrant une liste de méthodes:
     #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
     #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
-Liste des constantes passables à getRawData:
-
+Constant available in Viessmann-API.php
     const BOILER_TEMP="heating.boiler.sensors.temperature.main";
     const HEATING_BURNER="heating.burner";
     const HEATING_CIRCUITS="heating.circuits";
