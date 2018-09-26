@@ -52,7 +52,7 @@ All together
     ];
     $viessmannApi = new ViessmannAPI($params);
 
-### AVailable function:
+### Available function:
 
 getFeatures() get a huge json file containing all the feature provide by the service.
 
