@@ -123,6 +123,7 @@ You cand find a file example/Main.php showing most of the function:
     #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
 Constant available in Viessmann-API.php
+
     const BOILER_TEMP="heating.boiler.sensors.temperature.main";
     const HEATING_BURNER="heating.burner";
     const HEATING_CIRCUITS="heating.circuits";
