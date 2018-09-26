@@ -1,21 +1,21 @@
 # Viessman-Api
-## Généralités
-Le code a été développé en php 7. Le git suit le principe de GitFlow:
-- La branche master contiendra les livraison(0.1,0.2,0.3,...)
-- La branche develop contiendra les développement(feature) en cours finalisés et la version sera suffixée par SNAPSHOT
-- Les branches feature/xxx contiendront les feature en cours de développement. Il se peut que je ne les commit pas toutes et les mettent directement dans develop.
+## General
+Code as been develop in php7. Git is folowing basic Gitflow principle:
+- Master branch contains release(0.1,0.2,0.3,...)
+- Develop branch contains developpment(feature) finalized. Version will be SNAPHOST suffixed
+- Feature/xxx branch will contains not yet finished development. 
 
-Les dépendances sont gérées via composer.
-Le client Oauth est implémenté à l'aide la librairie PHPoAuthLib https://github.com/Lusitanian/PHPoAuthLib
-Le parsing Siren Json est fait avec siren-php https://github.com/tomphp/siren-php
+Dependency managment is done through composer.
+Oauth client is implemented with PHPAuthLib library:  https://github.com/Lusitanian/PHPoAuthLib
+Siren Json parsing is done with siren-php https://github.com/tomphp/siren-php
 
-**Désormais, l'API est livrée sous la forme d'un seul fichier **.phar**(php archive) qu'on peut inclure directement dans un fichier php.**
+**The API is release as on signle phar file which can be directly included in a php file**
 
-## Pour compiler le code en phar:
-Un script shell existe dans script/createPhar.sh
-il lance la commande 
-`php -d phar.readonly=0 phar-builder.phar package composer.json` dans le répertoire racine.
-Les paramètres du phar-builder.phar sont défini dans le composer.json:
+## How to compile phar:
+A shell script is avaiable on script/createPhar.sh
+it run this command in the root of the git
+`php -d phar.readonly=0 phar-builder.phar package composer.json` .
+phar-builder.phar parameters are configure in the composer.json:
 
     "extra": {
         "phar-builder": {
