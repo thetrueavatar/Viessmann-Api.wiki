@@ -64,25 +64,25 @@ json containing the data to update.
 I have added some constant for the main feature(see botom page).
 
 I have implemented some simplified method to ease use:
-* getInstallationId: renvoie le numéro de l'installation
-* getGatewayId: renvoie le numéro du gateway
-* getFeatures: renvoie toutes les features en format json
-* getOutsideTemperature: renvoie la température extérieure
-* getBoilerTemperature: renvoie la température de la chaudière
-* getSlope: renvoie la pente de la chaudière
-* getShift: renvoie le parallèle de la chaudière
-* getActiveMode: renvoie le mode actif(DHW, Chauffage,Chauffage+DHW,...)
-* getActiveProgram: renvoie le program actif(normal, réduit,...)
-* isHeatingBurnerActive: renvoie si le brûleur est actif
-* isDhwModeActive: renvoie true/false si le mode eau chaude sanitaire est actif/inactif
-* getComfortProgramTemperature: renvoie la température configurée de confort
-* getEchoProgramTemperature: renvoie la température configurée du mode écho
-* getExternalProgramTemperature: renvoie la température configurée du programme extérieur 
-* getNormalProgramTemperature: renvoie la température configurée du programme normal
-* getReducedProgramTemperature: renvoie la température configurée du programme réduit
-* getSupplyProgramTemperature: renvoie la température configurée du programme "Supply'
-* isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
-* setDhwTemperature : défini une nouvelle température pour l'ECS.
+* getInstallationId: return installation id
+* getGatewayId: return gateway id
+* getFeatures: return all the feature in json format
+* getOutsideTemperature: return outside temperature
+* getBoilerTemperature: return Boiler temperature
+* getSlope: return the slope of the curve
+* getShift: return the shift of the curve
+* getActiveMode: return active mode(hotwater only, ...)
+* getActiveProgram: return active program(normal, reduced,...)
+* isHeatingBurnerActive: return true is heatingBurner is active
+* isDhwModeActive: return true/false DHW is active
+* getComfortProgramTemperature: return comfort program temperature configured
+* getEchoProgramTemperature: return echo program temperature configured
+* getExternalProgramTemperature: return external program temperature configured
+* getNormalProgramTemperature: return normal program temperature configured
+* getReducedProgramTemperature: return reduced program temperature configured
+* getSupplyProgramTemperature: return supply program temperature configured
+* isInStandbyMode:  return  true if in standbymode
+* setDhwTemperature : define new temperature for ECS
 
 Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
 
