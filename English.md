@@ -52,14 +52,18 @@ All together
     ];
     $viessmannApi = new ViessmannAPI($params);
 
+### AVailable function:
 
-La méthode getFeatures() permet de récupérer le tableau de toutes les features en json.
+getFeatures() get a huge json file containing all the feature provide by the service.
 
-La méthode getRawJsonData renvoie le json/siren directement de la feature passée en paramètre.
-La méthode setRawJsonData permet de changer la valeur d'une feature. Il faut lui passer la feature, l'action possible sur cette feature, et un json contenant la donnée à écrire.
-J'ai ajouté des constantes pour les features courrantes(voir code en fin de page).
-Les méthodes getRawJsonData et setRawJsonData sont génériques.
-J'ai déjà implémenté quelques méthodes pour simplifier les appels:
+getRawJsonData return json/siren corresponding to the given feature
+setRawJsonData allow you to change data of a feature. You have to pass 3 argument:
+feature,
+action,
+json containing the data to update.
+I have added some constant for the main feature(see botom page).
+
+I have implemented some simplified method to ease use:
 * getInstallationId: renvoie le numéro de l'installation
 * getGatewayId: renvoie le numéro du gateway
 * getFeatures: renvoie toutes les features en format json
