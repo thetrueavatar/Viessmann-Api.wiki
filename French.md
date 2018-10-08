@@ -144,7 +144,7 @@ Liste des constantes passables à getRawData:
 
 Liste des features trouvées dans l'application ViCare:
 
-gateway.bmu
+        gateway.bmu
         gateway.devices
         gateway.firmware
         gateway.logLevel
