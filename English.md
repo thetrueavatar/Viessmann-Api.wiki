@@ -118,8 +118,8 @@ You cand find a file example/Main.php showing most of the function:
     echo "Température réduit " . $viessmannApi->getReducedProgramTemperature() . "\n";
     echo "Température supply " . $viessmannApi->getSupplyProgramTemperature() . "\n";
     echo "Est en veille ? " . $viessmannApi->isInStandbyMode() . "\n";
-    echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannAPI::HEATING_PROGRAM_ACTIVE). "\n";
-    #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
+    echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannFeature::HEATING_CIRCUITS_0_OPERATING_PROGRAMS_ACTIVE). "\n";
+    #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannFeature::HEATING_DHW_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
     #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
 ## List of features found in ViCare app that are now as constant in ViessmannFeature.php
