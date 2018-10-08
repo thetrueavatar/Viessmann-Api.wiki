@@ -122,7 +122,7 @@ You cand find a file example/Main.php showing most of the function:
     #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
     #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
-Constant available in Viessmann-API.php
+## Constant available in Viessmann-API.php(Warning currently reworked in develop branch !)
 
     const BOILER_TEMP="heating.boiler.sensors.temperature.main";
     const HEATING_BURNER="heating.burner";
@@ -159,9 +159,7 @@ Constant available in Viessmann-API.php
     const HEATING_SENSORS="heating.sensors";
     const GATEWAY_DEVICES="gateway.devices";
 
-List of features found in ViCare app:
-
-Liste des features trouvées dans l'application ViCare:
+## List of features found in ViCare app:
 
         gateway.bmu
         gateway.devices
