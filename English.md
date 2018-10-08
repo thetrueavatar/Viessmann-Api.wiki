@@ -124,7 +124,7 @@ You cand find a file example/Main.php showing most of the function:
 
 ## List of features found in ViCare app that are now as constant in ViessmannFeature.php
 
-        const GATEWAY_BMU = "gateway.bmu";
+    const GATEWAY_BMU = "gateway.bmu";
     const GATEWAY_DEVICES = "gateway.devices";
     const GATEWAY_FIRMWARE = "gateway.firmware";
     const GATEWAY_LOGLEVEL = "gateway.logLevel";
