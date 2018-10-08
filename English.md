@@ -1,6 +1,6 @@
 # Viessman-Api
 ## General
-Code as been develop in php7. Git is folowing basic Gitflow principle:
+Code as been developed in php7. Git is folowing basic Gitflow principle:
 - Master branch contains release(0.1,0.2,0.3,...)
 - Develop branch contains developpment(feature) finalized. Version will be SNAPHOST suffixed
 - Feature/xxx branch will contains not yet finished development. 
