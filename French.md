@@ -67,21 +67,32 @@ J'ai déjà implémenté quelques méthodes pour simplifier les appels:
 * getSupplyProgramTemperature: renvoie la température configurée du programme "Supply'
 * isInStandbyMode:  renvoie true/false si on est ou pas en standby mode
 * setDhwTemperature : défini une nouvelle température pour l'ECS.
+* getRoomTemperature : renvoie la température de la sonde intérieure de la pièce
+* getHotWaterStorageTemperature: renvoie la température du ballon d'eau chaude 
 
-Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.3-SNAPSHOT.phar):
+Voici des exemples d'appels. J'ai fait un fichier commun(bootstraph.php) qui va chercher le user/pwd dans un fichier credentials.properties et l'include du phar(içi Viessmann-Api-0.4-SNAPSHOT.phar):
 
     <?php
-    include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
-    use Viessmann\API\ViessmannAPI;
+    include 'phar://' . __DIR__ . '/Viessmann-Api-0.4-SNAPSHOT.phar/index.php';
+   
+    use Viessmann\API\{ViessmannAPI, ViessmannApiException};
+    
     $credentials = file(__DIR__."/credentials.properties");
     $params = [
         "user" => trim("$credentials[0]", "\n"),
         "pwd" => trim("$credentials[1]", "\n"),
-        "uri" => "vicare://oauth-callback/everest"
+        "deviceId" => "0",
+        "circuitId"=>"0"
     ];
+    try {
     $viessmannApi = new ViessmannAPI($params);
+    } catch (ViessmannApiException $e) {
+        echo $e->getMessage();
+        exit();
+    }
 
 Pour changer de version, il suffit de changer la version du phar dans l'include.
+On peut passer le deviceId et le circuitId lors de la création de l'API. En faisant, ça tous les appels sur l'appel utiliseronts cette valeur par défaut. Il est néanmoins possible désormais de surcharger le circuitId pour chaque appel. Exemple: $viessmannApi->getRoomTemperature(2) forcera l'appel sur le circuit 2.
 Voici un Main.php montrant une liste de méthodes:
 
     <?php
@@ -89,7 +100,6 @@ Voici un Main.php montrant une liste de méthodes:
     
     use Viessmann\API\ViessmannFeature;
     
-    echo $viessmannApi->getFeatures() . "\n";
     echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
     echo "Température boiler " . $viessmannApi->getBoilerTemperature() . "\n";
     echo "Pente " . $viessmannApi->getSlope() . "\n";
@@ -104,9 +114,8 @@ Voici un Main.php montrant une liste de méthodes:
     echo "Température réduit " . $viessmannApi->getReducedProgramTemperature() . "\n";
     echo "Température supply " . $viessmannApi->getSupplyProgramTemperature() . "\n";
     echo "Est en veille ? " . $viessmannApi->isInStandbyMode() . "\n";
+    echo "Température eau chaude " . $viessmannApi->getHotWaterStorageTemperature() . "\n";
     echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannFeature::HEATING_CIRCUITS_0_OPERATING_PROGRAMS_ACTIVE) . "\n";
-    #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannAPI::HEATING_DWH_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
-    #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
 
 ## Liste de feature découverte dans l'application ViCare app disponible sous forme de constante dans ViessmannFeature.php
 
