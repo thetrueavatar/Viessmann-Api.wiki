@@ -83,28 +83,39 @@ I have implemented some simplified method to ease use:
 * getSupplyProgramTemperature: return supply program temperature configured
 * isInStandbyMode:  return  true if in standbymode
 * setDhwTemperature : define new temperature for ECS
+* getHotWaterStorageTemperature: return hot water storage temperature
+* getRoomTemperature: return room temperature
 
-Here are some example. I have done a common file(bootstraph.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.3-SNAPSHOT.phar) and instanciate api:
+Here are some example. I have done a common file(bootstraph.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.4-SNAPSHOT.phar) and instanciate api:
 
     <?php
-    include 'phar://'.__DIR__.'/Viessmann-Api-0.3-SNAPSHOT.phar/index.php';
-    use Viessmann\API\ViessmannAPI;
+    include 'phar://' . __DIR__ . '/Viessmann-Api-0.4-SNAPSHOT.phar/index.php';
+
+    use Viessmann\API\{ViessmannAPI, ViessmannApiException};
+
     $credentials = file(__DIR__."/credentials.properties");
     $params = [
         "user" => trim("$credentials[0]", "\n"),
         "pwd" => trim("$credentials[1]", "\n"),
-        "uri" => "vicare://oauth-callback/everest"
+        "deviceId" => "0",
+        "circuitId"=>"0"
     ];
+    try {
     $viessmannApi = new ViessmannAPI($params);
+    } catch (ViessmannApiException $e) {
+        echo $e->getMessage();
+        exit();
+    }
+
+Since 0.3 version you can provide upon instanciation of the ViessmannApi which default deviceId and circuitId should be use for method call. However, this can be overwritten by passing the circuitId as parameter to the method: 
+
+    $viessmannApi->getRoomTemperature(4);// will use circuitId 4.
 
 Basically you have to copy the phar, credentials.properties(filled in with your credentials), bootstrap.php and include the boostrap.php file in your php file.
 
 You cand find a file example/Main.php showing most of the function:
 
-    <?php
-    include __DIR__.'/bootstrap.php';
-    echo $viessmannApi->getFeatures();
-    echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
+echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
     echo "Température boiler " . $viessmannApi->getBoilerTemperature() . "\n";
     echo "Pente " . $viessmannApi->getSlope() . "\n";
     echo "Parallèle " . $viessmannApi->getShift() . "\n";
@@ -113,14 +124,13 @@ You cand find a file example/Main.php showing most of the function:
     echo "Is Heating Burner active ? " . $viessmannApi->isHeatingBurnerActive() . "\n";//in php false bool is converted into empty string
     echo "Is Dhw mode active ? " . $viessmannApi->isDhwModeActive() . "\n";
     echo "Température de confort " . $viessmannApi->getComfortProgramTemperature() . "\n";
-    echo "Température écho " . $viessmannApi->getEchoProgramTemperature() . "\n";
+    echo "Température écho " . $viessmannApi->getEcoProgramTemperature() . "\n";
     echo "Température externe " . $viessmannApi->getExternalProgramTemperature() . "\n";
     echo "Température réduit " . $viessmannApi->getReducedProgramTemperature() . "\n";
     echo "Température supply " . $viessmannApi->getSupplyProgramTemperature() . "\n";
     echo "Est en veille ? " . $viessmannApi->isInStandbyMode() . "\n";
-    echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannFeature::HEATING_CIRCUITS_0_OPERATING_PROGRAMS_ACTIVE). "\n";
-    #echo "écriture température ecs avec json ".$viessmanApi->setRawJsonData(ViessmannFeature::HEATING_DHW_TEMPERATURE,"setTargetTemperature","{\"temperature\":60.0}"). "\n";
-    #echo "écriture température ecs ".$viessmanApi->setDhwTemperature("58.0"). "\n";
+    echo "Température eau chaude " . $viessmannApi->getHotWaterStorageTemperature() . "\n";
+    echo "Appelle resources " . $viessmannApi->getRawJsonData(ViessmannFeature::HEATING_CIRCUITS_0_OPERATING_PROGRAMS_ACTIVE) . "\n";
 
 ## List of features found in ViCare app that are now as constant in ViessmannFeature.php
 
