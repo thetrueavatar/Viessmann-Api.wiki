@@ -115,7 +115,7 @@ Basically you have to copy the phar, credentials.properties(filled in with your 
 
 You cand find a file example/Main.php showing most of the function:
 
-echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
+    echo "Température extérieure " . $viessmannApi->getOutsideTemperature() . "\n";
     echo "Température boiler " . $viessmannApi->getBoilerTemperature() . "\n";
     echo "Pente " . $viessmannApi->getSlope() . "\n";
     echo "Parallèle " . $viessmannApi->getShift() . "\n";
