@@ -41,7 +41,7 @@ Tout le reste de la partie Oauth se fait de façon transparente à l'instanciati
 Il suffit d'appeler les méthodes sur l'api. Les getter renvoie les valeurs, les setter les écrivents.
 
 Désormais la documentation des méthodes est générée sur base du code sur a page:
-namespace-Viessmann.API.html[Viessmann Api](https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/index.html)
+[Viessmann Api](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html)
 La méthode getFeatures() permet de récupérer le tableau de toutes les features en json.
 
 La méthode getRawJsonData renvoie le json/siren directement de la feature passée en paramètre.
