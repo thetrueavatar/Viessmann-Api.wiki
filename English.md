@@ -53,6 +53,7 @@ All together
     $viessmannApi = new ViessmannAPI($params);
 
 ### Available function:
+Right now exposed function are auto-generated here: [**Viessmann API**](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html):
 
 getFeatures() get a huge json file containing all the feature provide by the service.
 
