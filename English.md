@@ -30,6 +30,11 @@ phar-builder.phar parameters are configure in the composer.json:
     }
 Once the script is launched, it will create a new version of the phar in the example directory.
 ## Run
+The api requires php-curl component to be installed. On raspberry you only need to type in commande line and enter your current user password:
+    
+    sudo apt-get install php-curl
+
+
 example/Main.php is a single file that show most of the available function:
 
 The main point on how to use the api si to include the phar through
