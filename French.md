@@ -30,6 +30,8 @@ Les paramètres du phar-builder.phar sont défini dans le composer.json:
     }
 Vous aurez alors un nouveau phar dans le répertoire bin du projet.
 ## Exécution
+L'api nécessite que le composant php-curl soit installé. Sur un Raspberry il suffit d'exécuter la commande:
+    sudo apt-get install php-curl
 Le fichier php example/Main.php montre un simple exemple d'appel.
 Le point crucial dans l'utilisation de l'api est la ligne _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . Ca permet d'importer toute l'api. Il est obligatoire de mettre /index.php à la fin car ça inclus l'autoloading.
 
