@@ -22,20 +22,21 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
         ]
 - properties: which contains data. This is the main source for our data read:
 
-    "properties": {
-    "shift": {
+      "properties": {
+      "shift": {
       "type": "number",
       "value": -3
-    },
-    "slope": {
+       },
+      "slope": {
       "type": "number",
       "value": 0.7
-    }
-  }
+      }
+      }
     
 - actions: which contains defintion on how to write data.
-     "actions": [
-    {
+
+      "actions": [
+      {
       "method": "POST",
       "isExecutable": true,
       "href": "https://api.viessmann-platform.io/operational-data/v1/installations/X/gateways/X/devices/0/features/heating.circuits.0.heating.curve/setCurve",
@@ -61,7 +62,7 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
        ],
       "type": "application/json"
       }
-     ]
+      ]
 - Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
 
        "entities": [
