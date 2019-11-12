@@ -95,7 +95,7 @@ For setter, it's a little bit more tricky. I usually do a get and have a look at
       {
         $this->setRawJsonData($this->buildFeature($circuitId, self::HEATING_CURVE), "setCurve", "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}");
       }
-the "setCurve" and format "{shift:value,slope:value} is coming from the actions part from the get on heating.circuits.0.heating.curve:
+the "setCurve" and format "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}" is coming from the actions part from the get on heating.circuits.0.heating.curve:
 
     "actions": [
     {
@@ -125,3 +125,7 @@ the "setCurve" and format "{shift:value,slope:value} is coming from the actions 
       "type": "application/json"
     }
     ]
+
+I you get a bad request(400)/gateway(502) error then this usually means you're not give the right format for parameter. A common error is to forget to wrap the key value with a ". This is done by using the escape caractère \ before the ":
+    "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}"
+To append string together you have to use the **.** 
