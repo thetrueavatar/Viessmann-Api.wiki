@@ -8,6 +8,10 @@
       php -d phar.readonly=0 phar-builder.phar package -n composer.json
 
 
+
+
+      
+
 # How to implement data read
 Basically there are 2 case: 
 1. your feature has a digit (ex:heating.circuits.**0**.circulation.pump
