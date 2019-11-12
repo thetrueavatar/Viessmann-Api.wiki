@@ -7,8 +7,7 @@
 
       php -d phar.readonly=0 phar-builder.phar package -n composer.json
 
-
-
+However to speed up dev you can should use the example/bootstrap-dev.php in your include. This will use the code from src directory instead of the phar so you won't have to rebuild the phar for every change.
 
       
 
