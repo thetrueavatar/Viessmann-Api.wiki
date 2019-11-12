@@ -120,7 +120,8 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
 
 
 
-Basically, you'll navigate through feature  until you find a feature with a property or action defined. This will be your leaf feature that can be read/written.
+Basically, you'll navigate through feature  until you find a feature with a property or action defined. This will be your leaf feature that can be used for read/write.
+
 I advise you to use a call such as this:
 
     echo $viessmannApi->getRawJsonData("heating.circuits.0.heating");
