@@ -2,30 +2,30 @@
 - Do a fork of my github project. You'll do your update in this fork. Once you have done your dev, then create a pull request. This request will ask me to merge your change with the main code. I will do a review before merging.
 - I'm working on the develop branch. Master is for release.
 - The new method have to be added in the ViessmannAPI.php file
+- Feature have to be as constant in ViessmannFeature.php
 
 # How to implement data read
 Basically there are 2 case: 
-1. your feature has a cifer(ex:heating.circuits.0.circulation.pump
-). This means it depends of the circuitId. For this, I'm using kind of code like this:
+1. your feature has a digit (ex:heating.circuits.**0**.circulation.pump
+). This means it depends of the circuitId. For this, I'm using this kind of :
          
        public function getCirculationPumpStatus($circuitId = NULL)
        {
         return $this->getEntity($this->buildFeature($circuitId, self::CIRCULATION_PUMP))->getProperty("status")["value"];
       }
-This buildFeature will take the "heating.circuits", append the current circuitId(can be ovewritten throug param method) and at last add the circulation.pump(it's a constant of ViessmanAPI). This will provide you the heating.circuits.0.circulation.pump string. The getEntity method do the call, and convert the siren/json response into a Siren object. Most of the time, you just have to get the property (here it's status) and ask the value from it.
-1. You don't have any cifer then you can just call directly the getEntity method on the feature. I add the feature as constant in ViessmannFeature:
+the buildFeature private method will take the "heating.circuits", append the current circuitId(can be ovewritten throug param method) and at last add the CIRCULATION_PUMP constant="circulation.pump". This will provide you the heating.circuits.0.circulation.pump string. The getEntity method do the call with the provided feature, and convert the siren/json response into a Siren object. Most of the time, you just have to get the property (here it's status) and ask the value from it.
+1. You don't have any digit then you can just call directly the getEntity method on the feature. I add the feature directly as constant in ViessmannFeature:
 
        public function getOutsideTemperature(): string
         {
             return $this->getEntity(ViessmannFeature::HEATING_SENSORS_TEMPERATURE_OUTSIDE)->getProperty("value")["value"];
         }
-- To help you to know which value you have to get you can call the getRawJsonData on the feature which will show you the json response. For instance:
+- To help you to know which property value to useyou can call the getRawJsonData on the feature which will show you the json response. For instance:
     
       <?php
        include __DIR__ . '/bootstrap.php';
        echo $viessmannApi->getRawJsonData(\Viessmann\API\ViessmannFeature::HEATING_SENSORS_TEMPERATURE_OUTSIDE);
-   
-will give you something like:
+   will give you something like:
 
             {
       "links": [
@@ -124,4 +124,4 @@ the "setCurve" and format "{shift:value,slope:value} is coming from the actions 
       ],
       "type": "application/json"
     }
-  ]
+    ]
