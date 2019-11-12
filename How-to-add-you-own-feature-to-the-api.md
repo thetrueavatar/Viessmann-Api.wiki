@@ -15,18 +15,19 @@ TBH, I think it's a theorical approach that doesn't work in practice since we do
 Viessmann use Siren as implementation of this pattern(https://github.com/kevinswiber/siren). They have defined features. Each features defines a couple of field such as:
 - links: metadata that define how to go deeper in the structure and access sub-feature
 - class: the name of the feature itself 
-    "class": [
-    "heating.circuits.0.heating.curve",
-    "feature"
-     ]
-- Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
- "properties": {
-        "components": [
-          "curve",
-          "schedule"
+      "class": [
+       "heating.circuits.0.heating.curve",
+       "feature"
         ]
-      }
+- Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
+      "properties": {
+           "components": [
+             "curve",
+             "schedule"
+            ]
+        }
  There is no properties values but we know that there are to sub-feature on heating.circuits.0.heating which are curve and schedule. This means we are not yet on a leaf feature and we have to go deeper and check heating.circuits.0.heating.curve and heating.circuits.0.heating.schedule.
+
 - properties: which contains data. This is the main source for our data read
 - actions: which contains defintion on how to write data.
 
