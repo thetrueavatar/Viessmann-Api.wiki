@@ -15,11 +15,13 @@ TBH, I think it's a theorical approach that doesn't work in practice since we do
 Viessmann use Siren as implementation of this pattern(https://github.com/kevinswiber/siren). They have defined features. Each features defines a couple of field such as:
 - links: metadata that define how to go deeper in the structure and access sub-feature
 - class: the name of the feature itself 
+
       "class": [
        "heating.circuits.0.heating.curve",
        "feature"
         ]
 - Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
+
       "properties": {
            "components": [
              "curve",
