@@ -126,7 +126,7 @@ the "setCurve" and format "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}" 
     }
     ]
 
-I you get a bad request(400)/gateway(502) error then this usually means you're not give the right format for parameter. A common error is to forget to wrap the key value with a ". This is done by using the escape caractère \ before the ":
+I you get a bad request(400)/gateway(502) error then this usually means you're not give the right format for parameter. A common error is to forget to wrap the key value with a ". The start of a string is with " but to insert a quote inside you have to escape it. This is done by using the escape caractère \ before the ":
 
     "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}"
 To append string together you have to use the **.** 
