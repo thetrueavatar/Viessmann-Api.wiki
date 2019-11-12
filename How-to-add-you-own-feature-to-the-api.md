@@ -20,6 +20,48 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
        "heating.circuits.0.heating.curve",
        "feature"
         ]
+- properties: which contains data. This is the main source for our data read:
+
+    "properties": {
+    "shift": {
+      "type": "number",
+      "value": -3
+    },
+    "slope": {
+      "type": "number",
+      "value": 0.7
+    }
+  }
+    
+- actions: which contains defintion on how to write data.
+     "actions": [
+    {
+      "method": "POST",
+      "isExecutable": true,
+      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/X/gateways/X/devices/0/features/heating.circuits.0.heating.curve/setCurve",
+      "name": "setCurve",
+      "title": "setCurve",
+      "fields": [
+        {
+          "name": "slope",
+          "required": true,
+          "type": "number",
+          "min": 0.2,
+          "max": 3.5,
+          "stepping": 0.1
+        },
+        {
+          "name": "shift",
+          "required": true,
+          "type": "number",
+          "min": -13,
+          "max": 40,
+          "stepping": 1
+        }
+       ],
+      "type": "application/json"
+      }
+     ]
 - Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
 
        "entities": [
@@ -75,8 +117,7 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
 
  There is no properties values but we know that there are to sub-feature on heating.circuits.0.heating which are curve and schedule. This means we are not yet on a leaf feature and we have to go deeper and check heating.circuits.0.heating.curve and heating.circuits.0.heating.schedule.
 
-- properties: which contains data. This is the main source for our data read
-- actions: which contains defintion on how to write data.
+
 
 Basically, you'll navigate through feature  until you find a feature with a property or action defined. This will be your leaf feature that can be read/written.
 I advise you to use a call such as this:
