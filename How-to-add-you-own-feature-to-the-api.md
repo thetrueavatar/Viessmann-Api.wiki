@@ -202,9 +202,9 @@ the buildFeature private method will take the "heating.circuits", append the cur
             "apiVersion": 1,
             "isEnabled": true,
             "isReady": true,
-            "gatewayId": "7571381753685105",
+            "gatewayId": "YYYY",
             "feature": "heating.sensors.temperature.outside",
-            "uri": "/v1/gateways/7571381753685105/devices/0/features/heating.sensors.temperature.outside",
+            "uri": "/v1/gateways/YYY/devices/0/features/heating.sensors.temperature.outside",
             "deviceId": "0",
             "timestamp": "2019-11-12T12:21:02.127Z"
           }
@@ -229,7 +229,7 @@ the "setCurve" and format "{\"shift\":" . $shift . ",\"slope\":" . $slope . "}" 
     {
       "method": "POST",
       "isExecutable": true,
-      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/55994/gateways/7571381753685105/devices/0/features/heating.circuits.0.heating.curve/setCurve",
+      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/XXX/gateways/YYY/devices/0/features/heating.circuits.0.heating.curve/setCurve",
       "name": "setCurve",
       "title": "setCurve",
       "fields": [
