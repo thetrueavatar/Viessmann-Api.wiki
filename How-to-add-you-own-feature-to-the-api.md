@@ -7,6 +7,37 @@
 
 
       
+# Understand how data is structured
+The Restfull api provided by Viessmann is using an Hypermedia As The Engine of Application State(HATEOAS) architectural pattern. The idea behind is that you should navigate in your api from the root and follow links till you reach the final leaf. TBH, I think it's a theorical approach that doesn't work in practice since we don't want to do the search every time and in the end we try to reach the leaf directly...
+Viessmann use Siren as implementation of this pattern. They defined features. Each features define some field such as:
+- links: metadata that define how to go deeper in the structure and access sub-feature
+- class: the name of the feature itself 
+
+    "class": [
+    "heating.circuits.0.heating.curve",
+    "feature"
+     ]
+- Entities: that contains some links but also "components" which are the subfeature. For instance on heating.cicruits.O.heating I have got :
+ "properties": {
+        "components": [
+          "curve",
+          "schedule"
+        ]
+      }
+ There is no properties values but we know that there are to sub-feature on heating.circuits.0.heating which are curve and schedule. This means we are not yet on a leaf feature and we have to go deeper and check heating.circuits.0.heating.curve and heating.circuits.0.heating.schedule.
+- properties: which contains data. This is the main source for our data read
+- actions: which contains defintion on how to write data.
+
+Basically, you'll navigate through feature  until you find a feature with a property or action defined. This will be your leaf feature that can be read/written.
+I advise you to use a call such as this:
+
+    echo $viessmannApi->getRawJsonData("heating.circuits.0.heating");
+
+check for property/action and if not present, check for a Entity->properties->components and then try a new call such as this :
+
+         echo $viessmannApi->getRawJsonData("heating.circuits.0.heating.curve");
+
+Once you get a property/action you dit it ! You have got you're leaf feature.
 
 # How to implement data read
 Basically there are 2 case: 
