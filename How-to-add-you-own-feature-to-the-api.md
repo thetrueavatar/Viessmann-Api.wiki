@@ -86,6 +86,7 @@ will give you something like:
     } 
 
 The interesting part it the property part which will give you information about what to specify in the getProperty method on the Entity object.
+- I  use string as return value for single value, for status a bool is more appropriate. If you need to encode/decod string in json I'm using the json_encode and json_decode method from php. Don't forget to pass true as second parameter cause this parameter will tell the decoder to map the json string into an objet structure allowing you to navigate in this structure.
 
 # How to implement data write
 For setter, it's a little bit more tricky. I usually do a get and have a look at the actions part on the feature which define the format of the data to send. For instance:
