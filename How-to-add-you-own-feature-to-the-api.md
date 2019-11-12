@@ -5,7 +5,7 @@
 - Feature have to be as constant in ViessmannFeature.php
 - To test a feature, you'll have to rebuild the phar. There is a script in script/createPhar.sh. You just have to do the call:
 
-    php -d phar.readonly=0 phar-builder.phar package -n composer.json
+      php -d phar.readonly=0 phar-builder.phar package -n composer.json
 
 
 # How to implement data read
