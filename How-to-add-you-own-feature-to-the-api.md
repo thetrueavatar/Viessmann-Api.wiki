@@ -71,7 +71,7 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
         ]
        }
        }
-     ]
+       ]
 
  There is no properties values but we know that there are to sub-feature on heating.circuits.0.heating which are curve and schedule. This means we are not yet on a leaf feature and we have to go deeper and check heating.circuits.0.heating.curve and heating.circuits.0.heating.schedule.
 
