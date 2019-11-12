@@ -23,7 +23,7 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
 - Entities:  They defined "components" which are the subfeature. The link to the subfeature can be found in the rel>href part. For instance on heating.cicruits.O.heating I have got :
 
        "entities": [
-    {
+       {
       "rel": [
         "http://schema.viessmann.com/link-relations#feature-meta-information",
         "https://wiki.viessmann.com/display/VPL/Relations#Relations-feature-meta-information",
@@ -39,8 +39,8 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
         "deviceId": "0",
         "timestamp": "2019-11-12T20:15:18.441Z"
       }
-    },
-    {
+      },
+      {
       "rel": [
         "http://schema.viessmann.com/link-relations#curve",
         "http://schema.viessmann.com/link-relations#feature-component",
@@ -48,8 +48,8 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
         "https://wiki.viessmann.com/display/VPL/Amounts#Amounts-unique"
       ],
       "href": "https://api.viessmann-platform.io/operational-data/v1/installations/X/gateways/X/devices/0/features/heating.circuits.0.heating.curve"
-    },
-    {
+      },
+      {
       "rel": [
         "http://schema.viessmann.com/link-relations#schedule",
         "http://schema.viessmann.com/link-relations#feature-component",
@@ -57,8 +57,8 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
         "https://wiki.viessmann.com/display/VPL/Amounts#Amounts-unique"
       ],
       "href": "https://api.viessmann-platform.io/operational-data/v1/installations/X/gateways/X/devices/0/features/heating.circuits.0.heating.schedule"
-    },
-    {
+      },
+      {
       "rel": [
         "http://schema.viessmann.com/link-relations#feature-components",
         "https://wiki.viessmann.com/display/VPL/Relations#Relations-feature-components",
@@ -69,9 +69,9 @@ Viessmann use Siren as implementation of this pattern(https://github.com/kevinsw
           "curve",
           "schedule"
         ]
-      }
-    }
-  ]
+       }
+       }
+     ]
 
  There is no properties values but we know that there are to sub-feature on heating.circuits.0.heating which are curve and schedule. This means we are not yet on a leaf feature and we have to go deeper and check heating.circuits.0.heating.curve and heating.circuits.0.heating.schedule.
 
