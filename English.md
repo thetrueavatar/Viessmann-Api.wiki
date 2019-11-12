@@ -151,7 +151,7 @@ You cand find a file example/Main.php showing most of the function:
         return $this->getEntity($this->buildFeature($circuitId, self::CIRCULATION_PUMP))->getProperty("status")["value"];
       }
 This buildFeature will take the "heating.circuits", append the current circuitId(can be ovewritten throug param method) and at last add the circulation.pump(it's a constant of ViessmanAPI). This will provide you the heating.circuits.0.circulation.pump string. The getEntity method do the call, and convert the siren/json response into a Siren object. Most of the time, you just have to get the property (here it's status) and ask the value from it.
-1.You don't have any cifer then you can just call directly the getEntity method on the feature. I add the feature as constant in ViessmannFeature:
+1. You don't have any cifer then you can just call directly the getEntity method on the feature. I add the feature as constant in ViessmannFeature:
 
        public function getOutsideTemperature(): string
         {
