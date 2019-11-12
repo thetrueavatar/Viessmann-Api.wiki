@@ -3,10 +3,8 @@
 - I'm working on the develop branch. Master is for release.
 - The new method have to be added in the ViessmannAPI.php file
 - Feature have to be as constant in ViessmannFeature.php
-- To test a feature, you'll have to rebuild the phar. There is a script in script/createPhar.sh. You just have to do the call:
+- To test a feature, you'll have to rebuild the phar. There is a script in script/createPhar.sh. However to speed up dev you should use the example/bootstrap-dev.php in your include. This will use the code from src directory instead of the phar so you won't have to rebuild the phar for every change.
 
-      php -d phar.readonly=0 phar-builder.phar package -n composer.json
-However to speed up dev you should use the example/bootstrap-dev.php in your include. This will use the code from src directory instead of the phar so you won't have to rebuild the phar for every change.
 
       
 
