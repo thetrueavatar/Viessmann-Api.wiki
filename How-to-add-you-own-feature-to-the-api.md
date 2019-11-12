@@ -126,7 +126,7 @@ I advise you to use a call such as this:
 
     echo $viessmannApi->getRawJsonData("heating.circuits.0.heating");
 
-check for property/action and if not present, check for a Entity->properties->components and then try a new call such as this :
+check for property/action. If there isn't any property/actions then check for a Entity->properties->components and then try a new call with the feature obtain from modules such as this :
 
          echo $viessmannApi->getRawJsonData("heating.circuits.0.heating.curve");
 
