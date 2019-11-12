@@ -1,8 +1,10 @@
-
-- Do a fork of my github project. You'll do your update in this fork. Once you have done create a pull request. This request will ask me to merge your change with the main code. I will do a review before merging.
+# How to work with my github
+- Do a fork of my github project. You'll do your update in this fork. Once you have done your dev, then create a pull request. This request will ask me to merge your change with the main code. I will do a review before merging.
 - I'm working on the develop branch. Master is for release.
 - The new method have to be added in the ViessmannAPI.php file
-- Basically there are 2 case: 
+
+# How to implement data read
+Basically there are 2 case: 
 1. your feature has a cifer(ex:heating.circuits.0.circulation.pump
 ). This means it depends of the circuitId. For this, I'm using kind of code like this:
          
@@ -84,7 +86,9 @@ will give you something like:
     } 
 
 The interesting part it the property part which will give you information about what to specify in the getProperty method on the Entity object.
-- For setter, it's a little bit more tricky. I usually to a get and have a look at the actions part on the feature will define the format of the data to send. For instance:
+
+# How to implement data write
+For setter, it's a little bit more tricky. I usually do a get and have a look at the actions part on the feature which define the format of the data to send. For instance:
 
       public function setCurve($shift, $slope, $circuitId = NULL)
       {
