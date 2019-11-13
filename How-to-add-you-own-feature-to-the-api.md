@@ -8,6 +8,8 @@
 
       
 # Understand how data is structured
+This is in depth explanation but you don't have to read to implements new feature. Just skip to the next section if you don't want to understand the full data structure.
+
 The Restfull api provided by Viessmann is using an Hypermedia As The Engine of Application State(HATEOAS) architectural pattern. The idea behind is that you should navigate in your api from the root and follow links till you reach the final leaf. 
 
 TBH, I think it's a theorical approach that doesn't work in practice since we don't want to do the search every time and in the end we try to reach the leaf directly... Moreover this is not a protocol that is standardized and so there is no standadization about how HATEOAS json should be defined. There are several implementation HAL, JSON-LD, Siren, JSON-API, ION, Spring which are not cross-compatible.
