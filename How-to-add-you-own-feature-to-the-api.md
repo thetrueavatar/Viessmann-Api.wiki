@@ -131,6 +131,94 @@ check for property/action. If there isn't any property/actions then check for a 
          echo $viessmannApi->getRawJsonData("heating.circuits.0.heating.curve");
 
 Once you get a property/action you dit it ! You have got you're leaf feature.
+# Quick way to discover leaf feature and find interesting information
+I have implemented a method that returns every feature having property or actions field.
+      $viessmannApi->getAvailableFeatures() 
+
+This will provide you with a list of feature having either a property to read and/or an actions.
+After this, I advise you to do a call to get the json response for this feature to check what are the interesting informations:
+
+     $viessmannApi->getRawJsonData("heating.circuits.0.operating.programs.normal") 
+
+this will return a json with information that you'll have to use in the data read/write section
+
+      {
+     "links": [
+    {
+      "rel": [
+        "self"
+      ],
+      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/Y/gateways/X/devices/0/features/heating.circuits.0.operating.programs.normal"
+    },
+    {
+      "rel": [
+        "up"
+      ],
+      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/Y/gateways/X/devices/0/features"
+      },
+    {
+      "rel": [
+        "http://schema.viessmann.com/link-relations#live-updates",
+        "https://wiki.viessmann.com/display/VPL/Relations#Relations-live-updates"
+      ],
+      "href": "/operational-data/installations/Y/gateways/X/devices/0/features/heating.circuits.0.operating.programs.normal"
+    }
+    ],
+     "class": [
+    "heating.circuits.0.operating.programs.normal",
+    "feature"
+    ],
+    "properties": {
+    "active": {
+      "type": "boolean",
+      "value": true
+    },
+    "temperature": {
+      "type": "number",
+      "value": 20
+    }
+    },
+    "entities": [
+    {
+      "rel": [
+        "http://schema.viessmann.com/link-relations#feature-meta-information",
+        "https://wiki.viessmann.com/display/VPL/Relations#Relations-feature-meta-information",
+        "https://wiki.viessmann.com/display/VPL/Amounts#Amounts-unique"
+      ],
+      "properties": {
+        "apiVersion": 1,
+        "isEnabled": true,
+        "isReady": true,
+        "gatewayId": "X",
+        "feature": "heating.circuits.0.operating.programs.normal",
+        "uri": "/v1/gateways/X/devices/0/features/heating.circuits.0.operating.programs.normal",
+        "deviceId": "0",
+        "timestamp": "2019-11-13T09:54:48.819Z"
+      }
+    }
+    ],
+     "actions": [
+    {
+      "method": "POST",
+      "isExecutable": true,
+      "href": "https://api.viessmann-platform.io/operational-data/v1/installations/Y/gateways/X/devices/0/features/heating.circuits.0.operating.programs.normal/setTemperature",
+      "name": "setTemperature",
+      "title": "setTemperature",
+      "fields": [
+        {
+          "name": "targetTemperature",
+          "required": true,
+          "type": "number",
+          "min": 3,
+          "max": 37,
+          "stepping": 1
+        }
+      ],
+      "type": "application/json"
+       }
+       ]
+       }
+
 
 # How to implement data read
 Basically there are 2 case: 
@@ -211,10 +299,12 @@ the buildFeature private method will take the "heating.circuits", append the cur
         }
       ],
       "actions": []
-    } 
+      } 
 
 The interesting part it the property part which will give you information about what to specify in the getProperty method on the Entity object.
 - I  use string as return value for single value, for status a bool is more appropriate. If you need to encode/decod string in json I'm using the json_encode and json_decode method from php. Don't forget to pass true as second parameter cause this parameter will tell the decoder to map the json string into an objet structure allowing you to navigate in this structure.
+
+
 
 # How to implement data write
 For setter, it's a little bit more tricky. I usually do a get and have a look at the actions part on the feature which define the format of the data to send. For instance:
