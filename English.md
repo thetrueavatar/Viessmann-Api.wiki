@@ -22,7 +22,7 @@ The api requires php 7 and php-curl component to be installed. On raspberry you 
 The main point on how to use the api si to include the phar through
 _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . This include the whole api and auto-load every class.
 
-To use the api, you only have to instanciate the ViessmannApi class with an array of parameter
+To use the api, you only have to instanciate the ViessmannApi class with an array of parameter and then call method on it:
 * user: username viessmann
 * pwd: password viessmann
 * uri: callback url after Oauth2. Not sure it's usefull and might be removed in the furter release.
@@ -39,16 +39,9 @@ All together
     ];
     $viessmannApi = new ViessmannAPI($params);
 
-### Available function:
-Right now exposed function are auto-generated here: [**Viessmann API**](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html):
-Some special features:
-* getFeatures() get a huge json file containing all the feature provide by the service.
-* getAvailableFeatures(): return a lisf of feature having either a value or and action that can be used. This is the quickest way to find what cand be done with your own heating system and the API.
-* getRawJsonData return json/siren corresponding to the given feature
-* setRawJsonData allow you to change data of a feature. You have to pass 3 argument:
-feature,action,json containing the data to update.
+With that you can now use the $viessmannApi to call method on it.
 
-#Example
+## Example
 
 You'll find some example in the example directory. I have done a common file(bootstraph.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.4-SNAPSHOT.phar) and instanciate api:
 
@@ -81,6 +74,16 @@ Since 0.3 version you can provide upon instanciation of the ViessmannApi which d
 You cand find a file example/Main.php showing some common function:
 Full list of function can be found here:
 [**Viessmann API**](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html):
+### Available function:
+Right now exposed function are auto-generated here: [**Viessmann API**](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html):
+Some special features:
+* getFeatures() get a huge json file containing all the feature provide by the service.
+* getAvailableFeatures(): return a lisf of feature having either a value or and action that can be used. This is the quickest way to find what cand be done with your own heating system and the API.
+* getRawJsonData return json/siren corresponding to the given feature
+* setRawJsonData allow you to change data of a feature. You have to pass 3 argument:
+feature,action,json containing the data to update.
+
+
    
 ## [How to add new feature by yourself](https://github.com/thetrueavatar/Viessmann-Api/wiki/How-to-add-you-own-feature-to-the-api):
 
