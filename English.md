@@ -12,13 +12,12 @@ Siren Json parsing is done with siren-php https://github.com/tomphp/siren-php
 **The API is release as on signle phar file which can be directly included in a php file**
 
 
-## Run
-The api requires php-curl component to be installed. On raspberry you only need to type in commande line and enter your current user password:
+## Requirement & Run
+The api requires php 7 and php-curl component to be installed. On raspberry you only need to type in commande line and enter your current user password:
     
     sudo apt-get install php-curl
 
 
-example/Main.php is a single file that show most of the available function:
 
 The main point on how to use the api si to include the phar through
 _include 'phar://../bin/Viessmann-Api-0.1-SNAPSHOT.phar/index.php'_ . This include the whole api and auto-load every class.
