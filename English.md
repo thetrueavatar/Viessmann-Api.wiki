@@ -43,7 +43,7 @@ With that you can now use the $viessmannApi to call method on it.
 
 ## Example
 
-You'll find some example in the example directory. I have done a common file(bootstraph.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.4-SNAPSHOT.phar) and instanciate api:
+You'll find some example in the example directory. I have done a common file(bootstrap.php) which get credentials from credentials.properties, include phar(içi Viessmann-Api-0.4-SNAPSHOT.phar) and instanciate api:
 
     <?php
     include 'phar://' . __DIR__ . '/Viessmann-Api-0.4-SNAPSHOT.phar/index.php';
