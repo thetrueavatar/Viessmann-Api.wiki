@@ -67,9 +67,9 @@ You'll find some example in the example directory. I have done a common file(boo
 
 Basically, to run the code, you'll have to copy the phar, credentials.properties(filled in with your credentials), bootstrap.php and include the boostrap.php file in your own php file such as this:
 
-`<?php
-include __DIR__.'/bootstrap.php';
-echo $viessmannApi->getRoomTemperature();`
+    <?php
+    include __DIR__.'/bootstrap.php';
+    echo $viessmannApi->getRoomTemperature();
 
 
 Since 0.3 version you can provide upon instanciation of the ViessmannApi which default deviceId and circuitId should be use for method call. However, this can be overwritten by passing the circuitId as parameter to the method: 
@@ -78,7 +78,7 @@ Since 0.3 version you can provide upon instanciation of the ViessmannApi which d
 
 
 
-You cand find a file example/Main.php showing some common function:
+You will find a file example/Main.php showing some common function.
 Full list of function can be found here:
 [**Viessmann API**](http://htmlpreview.github.com/?https://github.com/thetrueavatar/Viessmann-Api/blob/develop/docs/namespace-Viessmann.API.html):
 ### Available function:
